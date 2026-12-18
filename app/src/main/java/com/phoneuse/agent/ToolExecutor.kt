@@ -259,6 +259,15 @@ class ToolExecutor(
             userAskedCall = ::userAskedCall, userAskedAlarm = ::userAskedAlarm, userAskedTimer = ::userAskedTimer,
             userGaveContact = ::userGaveContact,
         ),
+    ) + listOfNotNull(
+        if (appContext != null && screenshots) GardenMapModule(
+            appContext, gate, ::screenshotTool,
+            permitted = {
+                trustUserAuthorized && !helperCall && fixedSend == null &&
+                    (norm(userWords.toString()).contains("garden") || norm(userWords.toString()).contains("حديقة") ||
+                        norm(userWords.toString()).contains("مزرعة"))
+            },
+        ) else null,
     )
 
     /** Tools whose output is the user's own words or data (see [ToolModule.userText]). */
